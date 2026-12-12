@@ -29,6 +29,24 @@
             //    - بيحصل مع ال virtual / override methods
 
             #endregion
+
+            #region Question 2
+            // a) What is the purpose of the sealed keyword when applied to a class?
+            // b) What is the difference between a sealed class and a sealed method?
+            // c) Can a sealed method be overridden? Why?
+
+            // a) الغرض من كلمة sealed لما تتحط على class:
+            //    - بتمنع أي class تاني إنه يورث من الكلاس ده (بتقفل سلسلة الوراثة).
+            //    - بنستخدمها لما نكون عايزين نحمي تصميم الكلاس ونمنع أي تعديل على سلوكه بالوراثة، وكمان بتدي تحسين بسيط في الأداء.
+
+            // b) الفرق بين Sealed Class و Sealed Method:
+            //    - Sealed Class: بيمنع الوراثة من الكلاس بالكامل (محدش يقدر يعمل Child class منه، زي CompletedShipment).
+            //    - Sealed Method: بيسمح للكلاس إنه يتورث منه عادي، لكن بيمنع الـ Child classes اللي بعده إنها تعمل override للميثود دي تحديداً، ولازم تتكتب مع override 
+
+            // c) 
+            //    - لأ، مينفعش، والـ Compiler هيطلع Compile-time Error.
+            //    - السبب: إن كلمة sealed على method معمولة مخصوص عشان توقّف ال Overriding عند المستوى ده وتثبت التنفيذ بتاع الميثود لأي كلاس هيورث بعدها.
+            #endregion
         }
     }
 }
