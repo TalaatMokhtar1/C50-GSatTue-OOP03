@@ -47,6 +47,121 @@
             //    - لأ، مينفعش، والـ Compiler هيطلع Compile-time Error.
             //    - السبب: إن كلمة sealed على method معمولة مخصوص عشان توقّف ال Overriding عند المستوى ده وتثبت التنفيذ بتاع الميثود لأي كلاس هيورث بعدها.
             #endregion
+
+            #region Question 8 — Part 02 (10)
+            // 10 - Main() Checklist (a - l)
+
+            // a. Create a Driver.
+            Driver driver = new Driver(1, "Talaat MO", "01012345678");
+
+            // b. Create a DeliveryCenter.
+            DeliveryCenter center = new DeliveryCenter("Cairo Main Center");
+
+            // c. Assign the Driver to the DeliveryCenter. (Aggregation)
+            center.Driver = driver;
+
+            // d. Create one StandardShipment.
+            StandardShipment standardShipment = new StandardShipment(
+                "SH001",
+                "Laptop",
+                3,
+                80,
+                new DeliveryAddress("Cairo", "Tahrir Street", 15));
+
+            // e. Create one ExpressShipment.
+            ExpressShipment expressShipment = new ExpressShipment(
+                "SH002",
+                "Mobile Phone",
+                2,
+                60,
+                new DeliveryAddress("Mansoura", "Hay El-Gamaa Street", 50),
+                30);
+
+            // f. Create one InternationalShipment.
+            InternationalShipment internationalShipment = new InternationalShipment(
+                "SH003",
+                "Television",
+                8,
+                120,
+                new DeliveryAddress("Alexandria", "Corniche Street", 22),
+                "Germany",
+                100);
+
+            // g. Add all shipments to the DeliveryCenter.
+            center.AddShipment(standardShipment);
+            center.AddShipment(expressShipment);
+            center.AddShipment(internationalShipment);
+
+            // h. Print all shipments using PrintAllShipments().
+            center.PrintAllShipments();
+
+            // i. Call DeliveryHelper.PrintShipmentDetails() for each shipment.
+            Console.WriteLine();
+            Console.WriteLine("==========================================");
+            Console.WriteLine("Printing Using DeliveryHelper...");
+            Console.WriteLine("==========================================");
+            Console.WriteLine();
+            DeliveryHelper.PrintShipmentDetails(standardShipment);
+            Console.WriteLine("------------------------------------------");
+            DeliveryHelper.PrintShipmentDetails(expressShipment);
+            Console.WriteLine("------------------------------------------");
+            DeliveryHelper.PrintShipmentDetails(internationalShipment);
+
+            // j. Demonstrate both versions of UpdateWeight().
+            Console.WriteLine();
+            Console.WriteLine("==========================================");
+            Console.WriteLine("Updating Weight...");
+            Console.WriteLine("==========================================");
+            Console.WriteLine($"Original Weight : {standardShipment.Weight} KG");
+            standardShipment.UpdateWeight(5);
+            Console.WriteLine($"Updated Weight : {standardShipment.Weight} KG");
+            standardShipment.UpdateWeight(5, 0.5m);
+            Console.WriteLine($"Updated Weight After Packing : {standardShipment.Weight} KG");
+
+            // k. Build a Shipment[] holding mixed types and print all of them in a loop.
+            Console.WriteLine();
+            Console.WriteLine("==========================================");
+            Console.WriteLine("Printing Using Shipment[]...");
+            Console.WriteLine("==========================================");
+            Shipment[] shipmentsArray = { standardShipment, expressShipment, internationalShipment };
+            foreach (Shipment s in shipmentsArray)
+            {
+                Console.WriteLine();
+                s.PrintShipment();
+                Console.WriteLine("------------------------------------------");
+            }
+
+            // l. Demonstrate the sealed class and sealed method.
+            Console.WriteLine();
+            Console.WriteLine("==========================================");
+            Console.WriteLine("Sealed Class & Sealed Method Demo...");
+            Console.WriteLine("==========================================");
+            Console.WriteLine();
+
+            // 1) Sealed Class: نقدر نعمل object منه عادي لكن ممنوع أي كلاس يورث منه
+            CompletedShipment completedShipment = new CompletedShipment(
+                "SH004",
+                "Monitor",
+                4,
+                70,
+                new DeliveryAddress("Giza", "Dokki Street", 10));
+            completedShipment.PrintShipment();
+
+            Console.WriteLine("------------------------------------------");
+
+            // 2) Sealed Method: PriorityInternationalShipment عمل sealed overrideل  GenerateCustomsReport()
+            //    فأي كلاس هيورث من PriorityInternationalShipment مش هيقدر يعمل override للميثود دي تاني
+            PriorityInternationalShipment priorityShipment = new PriorityInternationalShipment(
+                "SH005",
+                "Medical Equipment",
+                6,
+                150,
+                new DeliveryAddress("Cairo", "Nasr City", 30),
+                "France",
+                200);
+            priorityShipment.GenerateCustomsReport();
+            Console.WriteLine("==========================================");
+            #endregion
         }
     }
 }
